@@ -1,0 +1,291 @@
+/* BBU Student Management System - Sidebar layout
+   Visual layer only. No page logic depends on this file. */
+
+:root {
+    --sb-width: 256px;
+    --sb-bg: #0f2447;
+    --sb-bg-deep: #0a1a35;
+    --sb-text: #c7d2e8;
+    --sb-muted: #7f90b3;
+    --sb-gold: #f6d365;
+    --sb-line: rgba(255, 255, 255, .09);
+}
+
+.bbu-sidebar,
+.bbu-topbar {
+    font-family: "Kantumruy Pro", "Battambang", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- Sidebar shell ---------- */
+.bbu-sidebar {
+    --bs-offcanvas-width: var(--sb-width);
+    --bs-offcanvas-bg: var(--sb-bg);
+    --bs-offcanvas-color: var(--sb-text);
+    background: linear-gradient(180deg, var(--sb-bg) 0%, var(--sb-bg-deep) 100%);
+    color: var(--sb-text);
+    border-right: 1px solid var(--sb-line);
+}
+
+.bbu-sidebar .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+}
+
+/* ---------- Brand ---------- */
+.bbu-brand {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1.4rem 1.25rem 1.2rem;
+    text-decoration: none;
+    color: #fff;
+    border-bottom: 1px solid var(--sb-line);
+}
+
+.bbu-brand:hover { color: #fff; }
+
+.bbu-crest {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px 12px 22px 22px;
+    background: var(--sb-gold);
+    color: var(--sb-bg-deep);
+    font-weight: 800;
+    font-size: .95rem;
+    letter-spacing: .02em;
+    box-shadow: 0 0 0 3px rgba(246, 211, 101, .25);
+}
+
+.bbu-brand-text strong {
+    display: block;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.bbu-brand-text span {
+    display: block;
+    font-size: .76rem;
+    line-height: 1.35;
+    color: var(--sb-muted);
+}
+
+/* ---------- Navigation ---------- */
+.bbu-nav-group {
+    padding: 1.1rem .75rem .25rem;
+}
+
+.bbu-nav-title {
+    padding: 0 .75rem .5rem;
+    font-size: .78rem;
+    color: var(--sb-muted);
+}
+
+.bbu-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bbu-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .65rem .75rem;
+    margin-bottom: 2px;
+    border-radius: 10px;
+    color: var(--sb-text);
+    text-decoration: none;
+    line-height: 1.25;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.bbu-nav a:hover {
+    background: rgba(255, 255, 255, .07);
+    color: #fff;
+}
+
+.bbu-nav a:focus-visible,
+.bbu-user-actions a:focus-visible,
+.bbu-brand:focus-visible {
+    outline: 2px solid var(--sb-gold);
+    outline-offset: 2px;
+}
+
+.bbu-nav svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .85;
+}
+
+.bbu-nav .label small {
+    display: block;
+    font-size: .72rem;
+    color: var(--sb-muted);
+}
+
+/* Active page: gold bar marks where you are */
+.bbu-nav a.active {
+    background: rgba(246, 211, 101, .12);
+    color: #fff;
+}
+
+.bbu-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -.75rem;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--sb-gold);
+}
+
+.bbu-nav a.active svg { stroke: var(--sb-gold); opacity: 1; }
+.bbu-nav a.active .label small { color: #e9d9a6; }
+
+/* ---------- User block (bottom) ---------- */
+.bbu-user {
+    margin-top: auto;
+    padding: 1rem 1rem 1.15rem;
+    border-top: 1px solid var(--sb-line);
+    background: rgba(0, 0, 0, .18);
+}
+
+.bbu-user-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .8rem;
+}
+
+.bbu-avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #1f3a6e;
+    color: var(--sb-gold);
+    font-weight: 700;
+    border: 1px solid rgba(246, 211, 101, .45);
+}
+
+.bbu-user-name {
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.bbu-user-role {
+    font-size: .76rem;
+    color: var(--sb-muted);
+}
+
+.bbu-user-actions {
+    display: grid;
+    gap: .4rem;
+}
+
+.bbu-user-actions a {
+    display: block;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: .9rem;
+    color: var(--sb-text);
+    border: 1px solid var(--sb-line);
+    transition: background-color .15s ease;
+}
+
+.bbu-user-actions a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+
+.bbu-user-actions a.primary {
+    background: var(--sb-gold);
+    border-color: var(--sb-gold);
+    color: var(--sb-bg-deep);
+    font-weight: 700;
+}
+
+.bbu-user-actions a.primary:hover { background: #fadd85; color: var(--sb-bg-deep); }
+
+/* ---------- Mobile top bar ---------- */
+.bbu-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem 1rem;
+    background: var(--sb-bg);
+    color: #fff;
+}
+
+.bbu-topbar .bbu-crest { width: 34px; height: 34px; font-size: .72rem; border-radius: 9px 9px 16px 16px; box-shadow: none; }
+.bbu-topbar .title { font-weight: 700; flex: 1; }
+
+.bbu-topbar button {
+    border: 1px solid var(--sb-line);
+    background: transparent;
+    color: #fff;
+    border-radius: 8px;
+    padding: .3rem .55rem;
+    line-height: 1;
+}
+
+/* ---------- Page layout ---------- */
+@media (min-width: 992px) {
+    .bbu-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: var(--sb-width);
+        display: flex;
+        flex-direction: column;
+        background-color: var(--sb-bg) !important;
+        visibility: visible !important;
+        transform: none;
+    }
+
+    .bbu-sidebar .offcanvas-body {
+        flex-grow: 1 !important;
+        overflow-y: auto !important;
+        background-color: transparent !important;
+    }
+
+    .bbu-main { margin-left: var(--sb-width); }
+}
+
+.bbu-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.bbu-main > .bbu-content { flex: 1 0 auto; }
+
+/* The sidebar takes space from the page, so let content use the rest */
+.bbu-content > .container { max-width: 1480px; }
+
+/* ---------- Print: sidebar must never appear on transcripts ---------- */
+@media print {
+    .bbu-sidebar, .bbu-topbar { display: none !important; }
+    .bbu-main { margin-left: 0 !important; }
+}

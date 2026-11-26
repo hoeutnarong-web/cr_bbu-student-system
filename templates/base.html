@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,.1);
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+        }
+        .table-hover tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% with ns=request.resolver_match.namespace page=request.resolver_match.url_name %}
+
+    <!-- Top bar (phones and tablets only) -->
+    <header class="bbu-topbar d-lg-none">
+        <button type="button" data-bs-toggle="offcanvas" data-bs-target="#bbuSidebar" aria-controls="bbuSidebar" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="title">Student Management System</span>
+        <span class="bbu-crest">BBU</span>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="offcanvas-lg offcanvas-start bbu-sidebar" tabindex="-1" id="bbuSidebar" aria-label="Main navigation">
+        <div class="offcanvas-header d-lg-none justify-content-end pb-0">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#bbuSidebar" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+            <a class="bbu-brand" href="{% url 'home' %}">
+                <span class="bbu-crest">BBU</span>
+                <span class="bbu-brand-text">
+                    <strong>Student Management System</strong>
+                    <span>Build Bright University</span>
+                </span>
+            </a>
+
+            <div class="bbu-nav-group">
+                <div class="bbu-nav-title">ម៉ឺនុយ</div>
+                <ul class="bbu-nav">
+                    <li>
+                        <a href="{% url 'home' %}" {% if page == 'home' %}class="active" aria-current="page"{% endif %}>
+                            <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+                            <span class="label">Home<small>ទំព័រដើម</small></span>
+                        </a>
+                    </li>
+                    <li>
+                        {% if user.is_authenticated and not user.is_staff and user.student %}
+                            <a href="{% url 'students:student_detail' user.student.pk %}" {% if ns == 'students' %}class="active" aria-current="page"{% endif %}>
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+                                <span class="label">My Profile<small>ប្រវត្តិរូបខ្ញុំ</small></span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'students:student_list' %}" {% if ns == 'students' %}class="active" aria-current="page"{% endif %}>
+                                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M18 14.3c1.8.8 3 2.6 3 4.7"/></svg>
+                                <span class="label">Students<small>សិស្ស</small></span>
+                            </a>
+                        {% endif %}
+                    </li>
+                    <li>
+                        <a href="{% url 'courses:course_list' %}" {% if ns == 'courses' %}class="active" aria-current="page"{% endif %}>
+                            <svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H20v14H5.5A1.5 1.5 0 004 19.5v-14z"/><path d="M4 19.5A1.5 1.5 0 005.5 21H20"/></svg>
+                            <span class="label">Courses<small>វគ្គសិក្សា</small></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'enrollments:enrollment_list' %}" {% if ns == 'enrollments' and page != 'student_transcript' %}class="active" aria-current="page"{% endif %}>
+                            <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/></svg>
+                            <span class="label">Enrollments<small>ការចុះឈ្មោះ</small></span>
+                        </a>
+                    </li>
+                    {% if user.is_authenticated and user.is_staff %}
+                    <li>
+                        <a href="/admin/">
+                            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8-8 9-4.7-1-8-4.5-8-9V6l8-3z"/></svg>
+                            <span class="label">Admin Panel<small>ផ្ទាំងគ្រប់គ្រង</small></span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            {% if user.is_authenticated and user.student %}
+            <div class="bbu-nav-group">
+                <div class="bbu-nav-title">គណនីរបស់ខ្ញុំ</div>
+                <ul class="bbu-nav">
+                    {% if user.is_staff %}
+                    <li>
+                        <a href="{% url 'students:student_detail' user.student.pk %}">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
+                            <span class="label">My Profile<small>ប្រវត្តិរូបខ្ញុំ</small></span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <a href="{% url 'enrollments:student_transcript' user.student.student_id %}" {% if page == 'student_transcript' %}class="active" aria-current="page"{% endif %}>
+                            <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+                            <span class="label">My Transcript<small>ព្រឹត្តិប័ត្រពិន្ទុ</small></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            {% endif %}
+
+            <div class="bbu-user">
+                {% if user.is_authenticated %}
+                <div class="bbu-user-head">
+                    <span class="bbu-avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>
+                    <div>
+                        <div class="bbu-user-name">{{ user.username }}</div>
+                        <div class="bbu-user-role">{{ user.email|default:"No email" }}</div>
+                    </div>
+                </div>
+                <div class="bbu-user-actions">
+                    <a href="{% url 'logout' %}">Logout</a>
+                </div>
+                {% else %}
+                <div class="bbu-user-actions">
+                    <a class="primary" href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'students:register' %}">Register</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </aside>
+
+    {% endwith %}
+
+    <!-- Main content -->
+    <div class="bbu-main">
+        <div class="bbu-content">
+            <div class="container mt-4">
+                {% if messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    {% for message in messages %}
+                        <div>{{ message }}</div>
+                    {% endfor %}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+
+        <footer class="bg-light text-center py-4 mt-5">
+            <p class="text-muted">© 2026 Build Bright University - Student Management System</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
