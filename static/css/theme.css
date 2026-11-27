@@ -1,0 +1,63 @@
+/* BBU custom theme - loaded last, so it overrides other styles.
+   Delete the <link> to this file in base.html to go back to the old look. */
+
+:root {
+    --t-bg-1: #eef2ff;      /* background colour 1 (soft indigo) */
+    --t-bg-2: #fdf2f8;      /* background colour 2 (soft pink)   */
+    --t-bg-3: #ecfeff;      /* background colour 3 (soft cyan)   */
+    --t-accent: #4f46e5;    /* main accent colour                */
+    --t-accent-2: #06b6d4;  /* second accent colour              */
+    --t-heading: #1e1b4b;   /* heading text colour               */
+}
+
+/* 1. Page background */
+body {
+    background:
+        radial-gradient(900px 500px at 100% 0%, var(--t-bg-2), transparent 60%),
+        radial-gradient(800px 500px at 0% 100%, var(--t-bg-3), transparent 60%),
+        linear-gradient(180deg, var(--t-bg-1), #f8fafc) fixed;
+    background-color: var(--t-bg-1);
+}
+
+/* 2. Page fades in softly */
+@keyframes t-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bbu-content > .container { animation: t-rise .45s ease both; }
+
+/* 3. Headings */
+h1, h2, h3, h4 { color: var(--t-heading); font-weight: 700; }
+
+/* 4. Cards: rounded, coloured top edge, lift on hover */
+.card {
+    border: 0;
+    border-radius: 16px;
+    border-top: 4px solid var(--t-accent);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, .08);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(79, 70, 229, .16); }
+
+/* 5. Buttons */
+.btn { border-radius: 10px; font-weight: 600; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+    background: linear-gradient(135deg, var(--t-accent) 0%, var(--t-accent-2) 100%);
+    border: 0;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, .3);
+}
+.btn-primary:hover { background: linear-gradient(135deg, var(--t-accent-2) 0%, var(--t-accent) 100%); }
+
+/* 6. Tables */
+.table thead th { background: var(--t-heading); color: #fff; border: 0; }
+.table-hover tbody tr:hover { background-color: #eef2ff; }
+
+/* 7. Form inputs */
+.form-control:focus, .form-select:focus {
+    border-color: var(--t-accent);
+    box-shadow: 0 0 0 .25rem rgba(79, 70, 229, .18);
+}
+
+/* 8. Links and footer */
+a { color: var(--t-accent); }
+footer { background: transparent !important; }
+
+@media print { body { background: #fff !important; } }
